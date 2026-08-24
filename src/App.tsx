@@ -23,7 +23,7 @@ function App() {
       />
       <ThemeProvider>
         <div className="relative min-h-screen text-foreground selection:bg-primary/30">
-        <InteractiveBackground />
+          <InteractiveBackground />
           <NavBar />
           <Hero />
           <Services />
@@ -32,6 +32,7 @@ function App() {
           <Education />
           <Contact />
           <Footer />
+          <ThemeToggle />
         </div>
       </ThemeProvider>
     </>
