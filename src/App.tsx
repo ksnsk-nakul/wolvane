@@ -26,17 +26,11 @@ function App() {
         <InteractiveBackground />
           <NavBar />
           <Hero />
-          <div className="ticks"></div>
           <Services />
-          <div className="ticks"></div>
           <Projects />
-          <div className="ticks"></div>
           <Skills />
-          <div className="ticks"></div>
           <Education />
-          <div className="ticks"></div>
           <Contact />
-          <div className="ticks"></div>
           <Footer />
         </div>
       </ThemeProvider>

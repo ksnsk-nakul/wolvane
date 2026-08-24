@@ -1,104 +1,169 @@
-import React, { useState, useEffect } from "react";
-import { motion } from "motion/react";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "motion/react";
+import { 
+  User, 
+  Briefcase, 
+  FolderGit2, 
+  Code2, 
+  GraduationCap, 
+  Mail,
+  Sun,
+  Moon
+} from "lucide-react";
 
-export interface NavItem {
+interface NavItem {
   name: string;
   href: string;
+  icon: React.ElementType;
 }
 
-interface NavbarProps {
-  navItems?: NavItem[];
-}
-
-const defaultNavItems: NavItem[] = [
-  { name: "Hero", href: "#top" },
-  { name: "Services", href: "#services" },
-  { name: "Projects", href: "#projects" },
-  { name: "Skills", href: "#skills" },
-  { name: "Education", href: "#education" },
-  { name: "Contact", href: "#contact" },
+const NAV_ITEMS: NavItem[] = [
+  { name: "Hero", href: "#hero", icon: User },
+  { name: "Services", href: "#services", icon: Briefcase },
+  { name: "Projects", href: "#projects", icon: FolderGit2 },
+  { name: "Skills", href: "#skills", icon: Code2 },
+  { name: "Education", href: "#education", icon: GraduationCap },
 ];
 
-export default function Navbar({ navItems = defaultNavItems }: NavbarProps) {
-  const [activeSection, setActiveSection] = useState("#top");
+export default function Navbar() {
+  const { scrollY } = useScroll();
+  const [isVisible, setIsVisible] = useState(true);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [lastScrollY, setLastScrollY] = useState(0);
 
-  useEffect(() => {
-    const sectionIds = navItems.map((item) => item.href.substring(1));
-    const observerOptions = {
-      root: null,
-      rootMargin: "-20% 0px -70% 0px",
-      threshold: 0,
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          setActiveSection(`#${entry.target.id}`);
-        }
-      });
-    }, observerOptions);
-
-    sectionIds.forEach((id) => {
-      const element = document.getElementById(id);
-      if (element) observer.observe(element);
-    });
-
-    return () => observer.disconnect();
-  }, [navItems]);
-
-  const handleScroll = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
-    const target = document.querySelector(href);
-    if (target) {
-      const headerOffset = 80;
-      const elementPosition = target.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: "smooth",
-      });
+  // Default theme initialization based on browser preference
+  const [theme, setTheme] = useState<"light" | "dark">(() => {
+    if (typeof window !== "undefined") {
+      const saved = localStorage.getItem("theme");
+      if (saved === "light" || saved === "dark") return saved;
+      return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     }
+    return "dark";
+  });
+
+  // Apply theme class to <html> element
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === "dark") {
+      root.classList.add("dark");
+    } else {
+      root.classList.remove("dark");
+    }
+    localStorage.setItem("theme", theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
   };
 
+  // Scroll visibility logic
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    setIsScrolled(latest > 60);
+
+    if (latest > lastScrollY && latest > 150) {
+      setIsVisible(false);
+    } else {
+      setIsVisible(true);
+    }
+    setLastScrollY(latest);
+  });
+
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
-      <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-        <a
-          href="#top"
-          onClick={(e) => handleScroll(e, "#top")}
-          className="font-semibold text-lg tracking-tight"
+    <AnimatePresence mode="wait">
+      <motion.header
+        initial={{ y: -100, opacity: 0 }}
+        animate={{ 
+          y: isVisible ? 0 : -100, 
+          opacity: isVisible ? 1 : 0 
+        }}
+        transition={{ duration: 0.3, ease: "easeInOut" }}
+        className="fixed top-4 inset-x-0 z-50 flex justify-center px-4 pointer-events-none"
+      >
+        <nav
+          className={`pointer-events-auto flex items-center justify-between transition-all duration-300 rounded-full horizon-glass px-6 py-3 border border-white/10 ${
+            isScrolled 
+              ? "w-full max-w-xl md:w-[60%] shadow-2xl backdrop-blur-xl bg-background/60" 
+              : "w-[80%] max-w-5xl bg-background/30 backdrop-blur-md"
+          }`}
         >
-          Nakul
-        </a>
-        <ul className="flex items-center gap-6 text-sm font-medium">
-          {navItems.map((nav) => {
-            const isActive = activeSection === nav.href;
-            return (
-              <li key={nav.name} className="relative py-1">
+          {/* Start: Brand Logo / Name */}
+          <a
+            href="#hero"
+            className="text-base font-semibold tracking-tight text-foreground hover:opacity-80 transition-opacity shrink-0"
+          >
+            Nakul
+          </a>
+
+          {/* Center: Grouped Navigation Links */}
+          <div className="flex items-center justify-evenly flex-1 mx-4 md:mx-8 max-w-md">
+            {NAV_ITEMS.map((item) => {
+              const Icon = item.icon;
+              return (
                 <a
-                  href={nav.href}
-                  onClick={(e) => handleScroll(e, nav.href)}
-                  className={`transition-colors duration-200 ${
-                    isActive
-                      ? "text-foreground font-semibold"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
+                  key={item.name}
+                  href={item.href}
+                  className="relative group p-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors flex items-center justify-center"
+                  title={item.name}
                 >
-                  {nav.name}
+                  {isScrolled ? (
+                    <motion.div
+                      initial={{ scale: 0.6, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      transition={{ duration: 0.2 }}
+                    >
+                      <Icon className="h-4 w-4" />
+                    </motion.div>
+                  ) : (
+                    <motion.span
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ duration: 0.2 }}
+                      className="hidden sm:inline"
+                    >
+                      {item.name}
+                    </motion.span>
+                  )}
                 </a>
-                {isActive && (
-                  <motion.div
-                    layoutId="activeNavIndicator"
-                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-primary rounded-full"
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                  />
+              );
+            })}
+          </div>
+
+          {/* End: Contact & Theme Toggle Group */}
+          <div className="flex items-center gap-2 shrink-0">
+            <a
+              href="#contact"
+              className="flex items-center gap-1.5 text-xs md:text-sm font-medium px-3.5 py-1.5 rounded-full bg-primary/20 text-primary hover:bg-primary/30 border border-primary/30 transition-all"
+            >
+              <Mail className="h-3.5 w-3.5" />
+              <span className={isScrolled ? "hidden md:inline" : "inline"}>
+                Contact
+              </span>
+            </a>
+
+            {/* Theme Switcher Button Next to Contact */}
+            <motion.button
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.9 }}
+              onClick={toggleTheme}
+              className="p-2 rounded-full cursor-pointer hover:bg-accent/20 text-muted-foreground hover:text-foreground transition-colors"
+              aria-label="Toggle theme"
+            >
+              <motion.div
+                key={theme}
+                initial={{ rotate: -90, opacity: 0 }}
+                animate={{ rotate: 0, opacity: 1 }}
+                transition={{ duration: 0.2 }}
+              >
+                {theme === "dark" ? (
+                  <Moon className="h-4 w-4 text-violet-400" />
+                ) : (
+                  <Sun className="h-4 w-4 text-amber-500" />
                 )}
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
-    </header>
+              </motion.div>
+            </motion.button>
+          </div>
+        </nav>
+      </motion.header>
+    </AnimatePresence>
   );
 }

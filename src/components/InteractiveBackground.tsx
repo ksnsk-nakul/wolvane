@@ -1,37 +1,50 @@
-import { useEffect } from "react";
-import { motion, useMotionValue, useSpring } from "motion/react";
-import { THEME_CONFIG } from "@/config/theme.ts";
+import { useEffect, useState } from "react";
+import { motion, useSpring } from "motion/react";
 
 export default function InteractiveBackground() {
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const springX = useSpring(mouseX, { damping: 30, stiffness: 120, mass: 0.5 });
-  const springY = useSpring(mouseY, { damping: 30, stiffness: 120, mass: 0.5 });
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
+
+  const springX = useSpring(0, { damping: 30, stiffness: 120 });
+  const springY = useSpring(0, { damping: 30, stiffness: 120 });
 
   useEffect(() => {
+    // Check initial theme state
+    const isDark = document.documentElement.classList.contains("dark");
+    setTheme(isDark ? "dark" : "light");
+
+    // Observe theme class changes on <html>
+    const observer = new MutationObserver(() => {
+      setTheme(document.documentElement.classList.contains("dark") ? "dark" : "light");
+    });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+
     const handleMove = (e: MouseEvent) => {
-      mouseX.set(e.clientX);
-      mouseY.set(e.clientY);
+      springX.set(e.clientX);
+      springY.set(e.clientY);
     };
+
     window.addEventListener("mousemove", handleMove);
-    return () => window.removeEventListener("mousemove", handleMove);
-  }, [mouseX, mouseY]);
+    return () => {
+      window.removeEventListener("mousemove", handleMove);
+      observer.disconnect();
+    };
+  }, [springX, springY]);
+
+  const dotColor = theme === "dark" ? "rgba(255, 255, 255, 0.25)" : "rgba(0, 0, 0, 0.25)";
 
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-background">
-      {/* Horizon Glass Dot Mesh */}
-      <div
-        className="absolute inset-0 opacity-30 dark:opacity-20"
-        style={{
-          backgroundImage: "radial-gradient(circle, currentColor 1.2px, transparent 1.2px)",
-          backgroundSize: "28px 28px",
-          color: "hsl(var(--foreground))",
-          maskImage: "radial-gradient(ellipse 80% 80% at 50% 50%, #000 70%, transparent 100%)",
-          WebkitMaskImage: "radial-gradient(ellipse 80% 80% at 50% 50%, #000 70%, transparent 100%)",
-        }}
-      />
+    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+      {/* SVG Dot Grid */}
+      <svg className="absolute inset-0 h-full w-full opacity-60">
+        <defs>
+          <pattern id="dot-grid-pattern" width="28" height="28" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1.5" fill={dotColor} />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#dot-grid-pattern)" />
+      </svg>
 
-      {/* Interactive Mouse Glow */}
+      {/* Interactive Mouse Spotlight */}
       <motion.div
         className="absolute h-[500px] w-[500px] rounded-full"
         style={{
@@ -39,28 +52,20 @@ export default function InteractiveBackground() {
           top: springY,
           translateX: "-50%",
           translateY: "-50%",
-          background: `radial-gradient(circle, ${THEME_CONFIG.colors.primary}25 0%, transparent 70%)`,
+          background: "radial-gradient(circle, rgba(139, 92, 246, 0.25) 0%, transparent 70%)",
         }}
       />
 
-      {/* Ambient Horizon Glow Blobs */}
+      {/* Horizon Ambient Blobs */}
       <motion.div
         animate={{ x: [0, 40, 0], y: [0, -30, 0] }}
         transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute left-[10%] top-[20%] h-96 w-96 rounded-full blur-[120px]"
-        style={{ backgroundColor: `${THEME_CONFIG.colors.primary}20` }}
+        className="absolute left-[10%] top-[20%] h-96 w-96 rounded-full bg-violet-500/20 blur-[120px]"
       />
       <motion.div
         animate={{ x: [0, -35, 0], y: [0, 25, 0] }}
         transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute right-[12%] top-[45%] h-80 w-80 rounded-full blur-[120px]"
-        style={{ backgroundColor: `${THEME_CONFIG.colors.accent}20` }}
-      />
-      <motion.div
-        animate={{ x: [0, 25, 0], y: [0, 35, 0] }}
-        transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute bottom-[10%] left-[35%] h-80 w-80 rounded-full blur-[120px]"
-        style={{ backgroundColor: `${THEME_CONFIG.colors.secondary}20` }}
+        className="absolute right-[12%] top-[45%] h-80 w-80 rounded-full bg-fuchsia-500/20 blur-[120px]"
       />
     </div>
   );
