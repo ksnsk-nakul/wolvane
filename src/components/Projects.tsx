@@ -77,9 +77,9 @@ const cardVariants: Variants = {
 
 export default function Projects() {
   return (
-    <section id="projects" className="mx-auto max-w-6xl px-4 py-24 md:px-6">
+    <section id="projects" className="mx-auto max-w-6xl px-4 py-24 md:px-6 relative z-10">
       <div className="mx-auto max-w-2xl text-center">
-        <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+        <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl text-foreground">
           Projects
         </h2>
         <p className="mt-4 text-muted-foreground">
@@ -96,11 +96,11 @@ export default function Projects() {
       >
         {projects.map((p) => (
           <motion.div key={p.name} variants={cardVariants} className="h-full">
-            <Card className="flex h-full flex-col justify-between border-border/80 bg-card/50 transition-all hover:border-primary/50 hover:shadow-md">
+            <Card className="horizon-glass flex h-full flex-col justify-between border-white/10 transition-all hover:border-primary/50 hover:shadow-md">
               <div>
                 <CardHeader className="pb-3">
                   <div className="flex items-center justify-between gap-2">
-                    <CardTitle className="text-xl">{p.name}</CardTitle>
+                    <CardTitle className="text-xl text-foreground">{p.name}</CardTitle>
                     <span className="text-xs font-medium text-primary">
                       {p.category}
                     </span>

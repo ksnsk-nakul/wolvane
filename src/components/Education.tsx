@@ -38,7 +38,7 @@ const itemVariants: Variants = {
 
 export default function Education() {
   return (
-    <section id="education" className="mx-auto max-w-4xl px-4 py-24 md:px-6">
+    <section id="education" className="relative z-10 mx-auto max-w-4xl px-4 py-24 md:px-6">
       <div className="mx-auto max-w-2xl text-center">
         <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
           Education
@@ -59,10 +59,10 @@ export default function Education() {
           <motion.div
             key={item.degree}
             variants={itemVariants}
-            className="group relative flex flex-col gap-6 rounded-xl border border-border/80 bg-card/40 p-6 backdrop-blur-sm transition-all hover:border-primary/50 hover:shadow-md md:flex-row md:items-center md:justify-between"
+            className="horizon-glass group relative flex flex-col gap-6 rounded-xl border border-white/10 p-6 transition-all hover:border-primary/50 hover:shadow-md md:flex-row md:items-center md:justify-between"
           >
-            <div className="flex items-start gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary transition-transform group-hover:scale-105">
+            <div className="flex items-start gap-4 text-left">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 border border-primary/20 text-primary transition-transform group-hover:scale-105">
                 <GraduationCap className="h-6 w-6" />
               </div>
 
@@ -84,10 +84,10 @@ export default function Education() {
 
             <div className="flex shrink-0 items-center md:self-start">
               <Badge
-                variant="outline"
-                className="flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-normal text-muted-foreground"
+                variant="secondary"
+                className="flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-1 text-xs font-normal text-muted-foreground bg-primary/10"
               >
-                <Calendar className="h-3 w-3" />
+                <Calendar className="h-3 w-3 text-primary" />
                 {item.period}
               </Badge>
             </div>

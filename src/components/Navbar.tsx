@@ -1,14 +1,19 @@
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "motion/react";
-import { 
-  User, 
-  Briefcase, 
-  FolderGit2, 
-  Code2, 
-  GraduationCap, 
+import {
+  motion,
+  AnimatePresence,
+  useScroll,
+  useMotionValueEvent,
+} from "motion/react";
+import {
+  User,
+  Briefcase,
+  FolderGit2,
+  Code2,
+  GraduationCap,
   Mail,
   Sun,
-  Moon
+  Moon,
 } from "lucide-react";
 
 interface NavItem {
@@ -31,17 +36,17 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [lastScrollY, setLastScrollY] = useState(0);
 
-  // Default theme initialization based on browser preference
   const [theme, setTheme] = useState<"light" | "dark">(() => {
     if (typeof window !== "undefined") {
       const saved = localStorage.getItem("theme");
       if (saved === "light" || saved === "dark") return saved;
-      return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      return window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
     }
     return "dark";
   });
 
-  // Apply theme class to <html> element
   useEffect(() => {
     const root = document.documentElement;
     if (theme === "dark") {
@@ -56,7 +61,6 @@ export default function Navbar() {
     setTheme((prev) => (prev === "dark" ? "light" : "dark"));
   };
 
-  // Scroll visibility logic
   useMotionValueEvent(scrollY, "change", (latest) => {
     setIsScrolled(latest > 60);
 
@@ -72,17 +76,18 @@ export default function Navbar() {
     <AnimatePresence mode="wait">
       <motion.header
         initial={{ y: -100, opacity: 0 }}
-        animate={{ 
-          y: isVisible ? 0 : -100, 
-          opacity: isVisible ? 1 : 0 
+        animate={{
+          y: isVisible ? 0 : -100,
+          opacity: isVisible ? 1 : 0,
         }}
         transition={{ duration: 0.3, ease: "easeInOut" }}
         className="fixed top-4 inset-x-0 z-50 flex justify-center px-4 pointer-events-none"
       >
-        <nav
+        <motion.nav
+          layout
           className={`pointer-events-auto flex items-center justify-between transition-all duration-300 rounded-full horizon-glass px-6 py-3 border border-white/10 ${
-            isScrolled 
-              ? "w-full max-w-xl md:w-[60%] shadow-2xl backdrop-blur-xl bg-background/60" 
+            isScrolled
+              ? "w-full max-w-xl md:w-[60%] shadow-2xl backdrop-blur-xl bg-background/60"
               : "w-[80%] max-w-5xl bg-background/30 backdrop-blur-md"
           }`}
         >
@@ -94,39 +99,49 @@ export default function Navbar() {
             Nakul
           </a>
 
-          {/* Center: Grouped Navigation Links */}
-          <div className="flex items-center justify-evenly flex-1 mx-4 md:mx-8 max-w-md">
+          {/* Center: Grouped Navigation Links (Fixed Width Items to Prevent Flash/Hiding) */}
+          <motion.div
+            layout
+            className="flex items-center justify-evenly flex-1 mx-4 md:mx-8"
+          >
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               return (
                 <a
                   key={item.name}
                   href={item.href}
-                  className="relative group p-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors flex items-center justify-center"
+                  className="relative group p-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors flex items-center justify-center min-w-[28px] h-7"
                   title={item.name}
                 >
-                  {isScrolled ? (
-                    <motion.div
-                      initial={{ scale: 0.6, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      transition={{ duration: 0.2 }}
-                    >
-                      <Icon className="h-4 w-4" />
-                    </motion.div>
-                  ) : (
-                    <motion.span
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      transition={{ duration: 0.2 }}
-                      className="hidden sm:inline"
-                    >
-                      {item.name}
-                    </motion.span>
-                  )}
+                  <AnimatePresence mode="popLayout" initial={false}>
+                    {isScrolled ? (
+                      <motion.div
+                        key={`${item.name}-icon`}
+                        initial={{ opacity: 0, scale: 0.5 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.5 }}
+                        transition={{ duration: 0.15 }}
+                        className="flex items-center justify-center"
+                      >
+                        <Icon className="h-4 w-4" />
+                      </motion.div>
+                    ) : (
+                      <motion.span
+                        key={`${item.name}-text`}
+                        initial={{ opacity: 0, scale: 0.95 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.95 }}
+                        transition={{ duration: 0.15 }}
+                        className="whitespace-nowrap font-medium"
+                      >
+                        {item.name}
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
                 </a>
               );
             })}
-          </div>
+          </motion.div>
 
           {/* End: Contact & Theme Toggle Group */}
           <div className="flex items-center gap-2 shrink-0">
@@ -139,30 +154,32 @@ export default function Navbar() {
                 Contact
               </span>
             </a>
-
-            {/* Theme Switcher Button Next to Contact */}
             <motion.button
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
               onClick={toggleTheme}
-              className="p-2 rounded-full cursor-pointer hover:bg-accent/20 text-muted-foreground hover:text-foreground transition-colors"
+              className="p-2 rounded-full cursor-pointer hover:bg-primary/10 text-muted-foreground hover:text-foreground transition-colors border border-transparent hover:border-primary/20"
               aria-label="Toggle theme"
             >
-              <motion.div
-                key={theme}
-                initial={{ rotate: -90, opacity: 0 }}
-                animate={{ rotate: 0, opacity: 1 }}
-                transition={{ duration: 0.2 }}
-              >
-                {theme === "dark" ? (
-                  <Moon className="h-4 w-4 text-violet-400" />
-                ) : (
-                  <Sun className="h-4 w-4 text-amber-500" />
-                )}
-              </motion.div>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={theme}
+                  initial={{ rotate: -90, scale: 0, opacity: 0 }}
+                  animate={{ rotate: 0, scale: 1, opacity: 1 }}
+                  exit={{ rotate: 90, scale: 0, opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="flex items-center justify-center text-primary"
+                >
+                  {theme === "dark" ? (
+                    <Moon className="h-4 w-4" />
+                  ) : (
+                    <Sun className="h-4 w-4" />
+                  )}
+                </motion.div>
+              </AnimatePresence>
             </motion.button>
           </div>
-        </nav>
+        </motion.nav>
       </motion.header>
     </AnimatePresence>
   );

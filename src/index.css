@@ -6,12 +6,24 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
+  /* =========================================================
+     SINGLE THEME HUE CONSTANT (0 to 360)
+     285 = Violet / Purple | 200 = Cyan | 145 = Emerald | 25 = Orange
+     ========================================================= */
+  --theme-hue: 145;
+
+  /* Dynamically Derived Primary & Accent Tokens */
+  --primary: oklch(0.55 0.22 var(--theme-hue));
+  --ring: oklch(0.55 0.22 var(--theme-hue));
+  --accent: oklch(0.95 0.05 var(--theme-hue));
+  --accent-bg: oklch(0.55 0.22 var(--theme-hue) / 10%);
+  --accent-border: oklch(0.55 0.22 var(--theme-hue) / 40%);
+
+  /* Base Light Theme Setup */
   --text: #6b6375;
   --text-h: #08060d;
   --bg: transparent;
   --code-bg: #f4f3ec;
-  --accent: oklch(0.97 0 0);
-  --accent-bg: rgba(170, 59, 255, 0.1);
   --social-bg: rgba(244, 243, 236, 0.5);
   --shadow: rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 
@@ -34,7 +46,6 @@
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.55 0.22 285);
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
@@ -43,17 +54,22 @@
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --input: oklch(0.922 0 0);
-  --ring: oklch(0.55 0.22 285);
+  --border: oklch(0.922 0 0 / 30%);
   --radius: 0.75rem;
 }
 
 .dark {
+  /* Dark Mode Hue Derivations */
+  --primary: oklch(0.68 0.24 var(--theme-hue));
+  --ring: oklch(0.68 0.24 var(--theme-hue));
+  --accent: oklch(0.75 0.18 var(--theme-hue));
+  --accent-bg: oklch(0.68 0.24 var(--theme-hue) / 15%);
+  --accent-border: oklch(0.68 0.24 var(--theme-hue) / 50%);
+
   --text: #9ca3af;
   --text-h: #f3f4f6;
   --bg: transparent;
   --code-bg: #1f2028;
-  --accent: #c084fc;
-  --accent-bg: rgba(192, 132, 252, 0.15);
   --social-bg: rgba(47, 48, 58, 0.5);
   --shadow: rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
 
@@ -63,7 +79,6 @@
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.68 0.24 285);
   --primary-foreground: oklch(0.12 0.02 260);
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
@@ -72,10 +87,10 @@
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
   --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.68 0.24 285);
+  --border: oklch(1 0 0 / 12%);
 }
 
-/* Translucent container layout so interactive background remains visible */
+/* Container & Glass Utilities */
 #root {
   width: 100%;
   max-width: 1126px;
@@ -94,7 +109,6 @@ body {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Reusable Glassmorphism utility */
 .horizon-glass {
   background: var(--card);
   backdrop-filter: blur(16px);
@@ -130,7 +144,7 @@ code {
 @theme inline {
   --font-heading: var(--font-sans);
   --font-sans: 'Geist Variable', sans-serif;
-   --color-accent: var(--accent);
+  --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
   --color-muted: var(--muted);
   --color-primary-foreground: var(--primary-foreground);

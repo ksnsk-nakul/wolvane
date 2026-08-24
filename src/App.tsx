@@ -22,7 +22,7 @@ function App() {
         image="/favicon.svg"
       />
       <ThemeProvider>
-        <div className="relative min-h-screen text-foreground selection:bg-primary/30">
+        <div className="relative min-h-screen text-foreground selection:bg-primary/30 overflow-visible">
           <InteractiveBackground />
           <NavBar />
           <Hero />

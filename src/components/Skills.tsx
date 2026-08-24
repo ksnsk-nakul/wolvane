@@ -63,9 +63,9 @@ const itemVariants: Variants = {
 
 export default function Skills() {
   return (
-    <section id="skills" className="mx-auto max-w-5xl px-4 py-24 md:px-6">
+    <section id="skills" className="relative z-10 mx-auto max-w-5xl px-4 py-24 md:px-6">
       <div className="mx-auto max-w-2xl text-center">
-        <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+        <h2 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
           Technical Skills
         </h2>
         <p className="mt-4 text-muted-foreground">
@@ -86,10 +86,10 @@ export default function Skills() {
             <motion.div
               key={group.label}
               variants={itemVariants}
-              className="flex flex-col gap-4 rounded-xl border border-border/80 bg-card/40 p-5 backdrop-blur-sm transition-colors hover:border-border sm:flex-row sm:items-center"
+              className="horizon-glass flex flex-col gap-4 rounded-xl border border-white/10 p-5 transition-colors hover:border-primary/40 sm:flex-row sm:items-center"
             >
               <div className="flex w-56 shrink-0 items-center gap-2.5 text-sm font-medium text-foreground">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 border border-primary/20 text-primary">
                   <Icon className="h-4 w-4" />
                 </div>
                 <span>{group.label}</span>
@@ -100,7 +100,7 @@ export default function Skills() {
                   <Badge
                     key={s}
                     variant="secondary"
-                    className="rounded-lg border border-transparent px-3 py-1.5 text-xs font-normal text-muted-foreground transition-all duration-200 hover:scale-105 hover:border-primary/40 hover:bg-primary/10 hover:text-foreground"
+                    className="rounded-lg border border-white/5 px-3 py-1.5 text-xs font-normal text-muted-foreground transition-all duration-200 hover:scale-105 hover:border-primary/40 hover:bg-primary/10 hover:text-foreground"
                   >
                     {s}
                   </Badge>
