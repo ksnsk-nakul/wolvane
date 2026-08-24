@@ -1,24 +1,41 @@
-import './App.css'
-import SEO  from './components/SEO.tsx'
+import "./App.css";
+
+import SEO from "./components/SEO.tsx";
+import InteractiveBackground from "./components/InteractiveBackground.tsx";
+import NavBar from "./components/Navbar.tsx";
+import Hero from "./components/Hero.tsx";
+import Services from "./components/Services.tsx";
+import Projects from "./components/Projects.tsx";
+import Skills from "./components/Skills.tsx";
+import Education from "./components/Education.tsx";
+import Contact from "./components/Contact.tsx";
+import Footer from "./components/Footer.tsx";
 
 function App() {
-
   return (
     <>
-      <SEO title="KSNSK" description="Laravel Developer with 2+ years of production experience building and maintaining live, revenue-critical systems" image="/favicon.svg" />
-      <section id="center">
-        <div>
-          <h1>K S Nakul Sri Kuber</h1>
-          <p>
-            A <strong>Laravel Developer</strong> with 2+ years of production experience building and maintaining live, revenue-critical systems.
-          </p>
-        </div>
-      </section>
-
+      <SEO
+        title="KSNSK"
+        description="Laravel Developer with 2+ years of production experience building and maintaining live, revenue-critical systems"
+        image="/favicon.svg"
+      />
+      <InteractiveBackground />
+      <NavBar />
+      <Hero />
       <div className="ticks"></div>
-      <section id="spacer"></section>
+      <Services />
+      <div className="ticks"></div>
+      <Projects />
+      <div className="ticks"></div>
+      <Skills />
+      <div className="ticks"></div>
+      <Education />
+      <div className="ticks"></div>
+      <Contact />
+      <div className="ticks"></div>
+      <Footer />
     </>
-  )
+  );
 }
 
-export default App
+export default App;
