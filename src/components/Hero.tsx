@@ -1,9 +1,8 @@
 import { motion, type Variants } from "motion/react";
-import { ArrowRight, Download, Mail } from "lucide-react";
+import { ArrowRight, Download } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faGithub, faLinkedin } from "@fortawesome/free-brands-svg-icons";
+import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 
 const container: Variants = {
   hidden: {},
@@ -15,7 +14,34 @@ const item: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
 };
 
-export default function Hero() {
+interface HeroProps {
+  social: { platform: string; src: string; icon: IconDefinition; target?: string }[];
+}
+
+function socialLink(link : { platform: string; src: string; icon: IconDefinition; target?: string }) {
+  if (link.target) {
+    return (
+      <a
+        href={link.src}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="hover:text-foreground transition-colors"
+        aria-label={link.platform}
+        key={link.platform}
+      >
+        <FontAwesomeIcon icon={link.icon} className="h-5 w-5" />
+      </a>
+    );
+  } else {
+    return (
+      <a href={link.src} className="hover:text-foreground transition-colors" key={link.platform} aria-label={link.platform}>
+        <FontAwesomeIcon icon={link.icon} className="h-5 w-5" />
+      </a>
+    );
+  }
+};
+
+export default function Hero({ social }: HeroProps) {
   const handleScroll = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     const target = document.querySelector(href);
@@ -49,24 +75,17 @@ export default function Hero() {
         animate="show"
         className="mx-auto flex max-w-4xl flex-col items-center px-4 text-center md:px-6"
       >
-        <motion.div variants={item}>
-          <Badge variant="secondary" className="mb-6 rounded-full px-3 py-1 text-xs font-medium">
-            Available for freelance & full-time roles
-          </Badge>
-        </motion.div>
 
         <motion.h1 variants={item} className="text-balance text-4xl font-semibold tracking-tight sm:text-5xl md:text-6xl">
           Nakul Sri Kuber K S
         </motion.h1>
 
         <motion.p variants={item} className="mt-4 text-xl font-medium text-primary">
-          Fullstack Laravel Developer
+          Backend Laravel Developer Transitioning to Data Analyst
         </motion.p>
 
         <motion.p variants={item} className="mt-6 max-w-2xl text-balance text-lg text-muted-foreground">
-          I build and maintain production-grade web systems — real-time booking
-          platforms, integrated payment gateways, and secure, highly available
-          deployments on AWS and Google Cloud Storage. Coimbatore, Tamil Nadu, India.
+          Full-Stack Laravel Developer transitioning to Data Analyst with 2+ years of production experience building PHP/Laravel web applications and querying, cleaning, and validating relational MySQL. Skilled in PHP 8.x, Laravel, Vue.js, SQL, and Python (Pandas, NumPy, Seaborn) to bridge reliable web engineering with structured operational reporting and data analysis.
         </motion.p>
 
         <motion.div variants={item} className="mt-10 flex flex-col items-center gap-3 sm:flex-row">
@@ -79,7 +98,7 @@ export default function Hero() {
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </a>
           <a
-            href="/Nakul_Sri_Kuber_Resume.pdf"
+            href="/Resume.pdf"
             download
             className={buttonVariants({ size: "lg", variant: "outline", className: "gap-2" })}
           >
@@ -89,15 +108,9 @@ export default function Hero() {
         </motion.div>
 
         <motion.div variants={item} className="mt-8 flex items-center gap-5 text-muted-foreground">
-          <a href="mailto:ksnsk2001@gmail.com" className="hover:text-foreground transition-colors" aria-label="Email">
-            <Mail className="h-5 w-5" />
-          </a>
-          <a href="https://github.com/ksnsk-nakul" target="_blank" rel="noreferrer" className="hover:text-foreground transition-colors" aria-label="GitHub">
-            <FontAwesomeIcon icon={faGithub} className="h-5 w-5" />
-          </a>
-          <a href="https://linkedin.com/in/nakul-sri-kuber-384233193" target="_blank" rel="noreferrer" className="hover:text-foreground transition-colors" aria-label="LinkedIn">
-            <FontAwesomeIcon icon={faLinkedin} className="h-5 w-5" />
-          </a>
+          {social.map((link) => (
+            socialLink(link)
+          ))}
         </motion.div>
       </motion.div>
     </section>

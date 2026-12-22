@@ -9,54 +9,6 @@ interface Project {
   points: string[];
 }
 
-const projects: Project[] = [
-  {
-    name: "Dreweel",
-    category: "Delivery Platform",
-    tags: ["Vehicle Filtering", "Laravel", "Optimization"],
-    points: [
-      "Maintained and extended Delivery Service modules supporting category-based vehicle filtering.",
-      "Improved service assignment accuracy and system responsiveness through optimized filtering logic.",
-    ],
-  },
-  {
-    name: "Babel Ride",
-    category: "Ride Hailing",
-    tags: ["Allocation Engine", "Safety Systems", "Core Logic"],
-    points: [
-      "Developed and enforced gender-restricted ride allocation logic while preserving existing driver assignment rules.",
-      "Ensured feature reliability without impacting core booking stability.",
-    ],
-  },
-  {
-    name: "GoParcel",
-    category: "Logistics & Payments",
-    tags: ["DragonPay", "Checkout", "Payment Gateway"],
-    points: [
-      "Integrated Dragon Pay web checkout page for Taxi, Delivery, and Subscription charges.",
-      "Handled the checkout flow per requirements and managed payment flow in a secure and optimized way.",
-    ],
-  },
-  {
-    name: "Restart",
-    category: "Transport & Routing",
-    tags: ["Google Routes API", "Fixed Fares", "Maps Migration"],
-    points: [
-      "Developed and deployed a Zone Fixed Fare feature on top of existing pricing for connecting two zones.",
-      "Migrated routing from Google Maps' legacy Places and Directions APIs to Places New and Routes APIs.",
-    ],
-  },
-  {
-    name: "Inga",
-    category: "Authentication Services",
-    tags: ["SMS Gateway", "OTP Auth", "Coding Mantra"],
-    points: [
-      "Integrated an SMS gateway (Coding Mantra) and used it for OTP authentication.",
-      "Ensured feature reliability without impacting core booking stability.",
-    ],
-  },
-];
-
 const containerVariants: Variants = {
   hidden: {},
   show: {
@@ -75,7 +27,7 @@ const cardVariants: Variants = {
   },
 };
 
-export default function Projects() {
+export default function Projects({ projects }: { projects: Project[] }) {
   return (
     <section id="projects" className="mx-auto max-w-6xl px-4 py-24 md:px-6 relative z-10">
       <div className="mx-auto max-w-2xl text-center">

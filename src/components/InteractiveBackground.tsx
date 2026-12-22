@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { motion, useSpring } from "motion/react";
 
 export default function InteractiveBackground() {
-  const [hue, setHue] = useState<string>("285");
+  const [hue, setHue] = useState<string>("--theme-hue");
   const [isDark, setIsDark] = useState<boolean>(true);
 
   const springX = useSpring(0, { damping: 30, stiffness: 120 });

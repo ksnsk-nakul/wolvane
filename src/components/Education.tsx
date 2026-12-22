@@ -9,14 +9,6 @@ interface EducationItem {
   period: string;
 }
 
-const educationData: EducationItem[] = [
-  {
-    degree: "B.E. in Electronics and Communication Engineering",
-    institution: "Sri Ramakrishna Institute of Technology",
-    location: "Coimbatore, Tamil Nadu",
-    period: "2019 – 2023",
-  },
-];
 
 const containerVariants: Variants = {
   hidden: {},
@@ -36,7 +28,7 @@ const itemVariants: Variants = {
   },
 };
 
-export default function Education() {
+export default function Education({ educationData }: { educationData: EducationItem[] }) {
   return (
     <section id="education" className="relative z-10 mx-auto max-w-4xl px-4 py-24 md:px-6">
       <div className="mx-auto max-w-2xl text-center">

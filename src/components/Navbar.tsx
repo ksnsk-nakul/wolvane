@@ -7,10 +7,12 @@ import {
 } from "motion/react";
 import {
   User,
-  Briefcase,
+  // Briefcase,
   FolderGit2,
   Code2,
   GraduationCap,
+  BadgeCheck,
+  Code,
   Mail,
   Sun,
   Moon,
@@ -24,10 +26,12 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { name: "Hero", href: "#hero", icon: User },
-  { name: "Services", href: "#services", icon: Briefcase },
+  // { name: "Services", href: "#services", icon: Briefcase },
   { name: "Projects", href: "#projects", icon: FolderGit2 },
-  { name: "Skills", href: "#skills", icon: Code2 },
+  { name: "Technical Skills", href: "#technical-skills", icon: Code2 },
+  { name: "Additional Skills", href: "#additional-skills", icon: Code },
   { name: "Education", href: "#education", icon: GraduationCap },
+  { name: "Certificates", href: "#certificates", icon: BadgeCheck },
 ];
 
 export default function Navbar() {

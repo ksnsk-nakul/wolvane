@@ -10,7 +10,7 @@
      SINGLE THEME HUE CONSTANT (0 to 360)
      285 = Violet / Purple | 200 = Cyan | 145 = Emerald | 25 = Orange
      ========================================================= */
-  --theme-hue: 145;
+  --theme-hue: env(hue, 25);
 
   /* Dynamically Derived Primary & Accent Tokens */
   --primary: oklch(0.55 0.22 var(--theme-hue));

@@ -4,7 +4,7 @@ import { Mail, MapPin, Send, Loader2, CheckCircle2 } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faGithub, faLinkedin } from "@fortawesome/free-brands-svg-icons";
+import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 
 const SHEETDB_ENDPOINT = "https://sheetdb.io/api/v1/vtk52e9fsrzp6";
 
@@ -26,7 +26,11 @@ const itemVariants: Variants = {
   },
 };
 
-export default function Contact() {
+interface ContactProps {
+  social: { platform: string; src: string; icon: IconDefinition }[];
+}
+
+export default function Contact({ social }: ContactProps) {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -151,25 +155,19 @@ export default function Contact() {
                 <p className="text-xs font-medium text-muted-foreground">
                   Connect on social platforms
                 </p>
-                <div className="mt-3 flex gap-3">
-                  <a
-                    href="https://github.com/ksnsk-nakul"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex h-10 w-10 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-primary/50 hover:bg-primary/10 hover:text-foreground"
-                    aria-label="GitHub"
-                  >
-                    <FontAwesomeIcon icon={faGithub} className="h-5 w-5" />
-                  </a>
-                  <a
-                    href="https://linkedin.com/in/nakul-sri-kuber-384233193"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex h-10 w-10 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-primary/50 hover:bg-primary/10 hover:text-foreground"
-                    aria-label="LinkedIn"
-                  >
-                    <FontAwesomeIcon icon={faLinkedin} className="h-5 w-5" />
-                  </a>
+                <div className="mt-3 flex gap-3 justify-evenly">
+                  {social.map((link) => (
+                    <a
+                      href={link.src}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex h-10 w-10 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-primary/50 hover:bg-primary/10 hover:text-foreground"
+                      aria-label={link.platform}
+                      key={link.platform}
+                    >
+                      <FontAwesomeIcon icon={link.icon} className="h-5 w-5" />
+                    </a>
+                  ))}
                 </div>
               </div>
             </CardContent>
